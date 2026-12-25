@@ -1,33 +1,28 @@
 # Nexa To-Do List
 
-Nexa is a desktop to-do list application built with Python and Tkinter.
+A Python/Tkinter desktop task manager with categories, priorities and due dates. Tasks are kept in memory for the current session.
 
-The app helps users organize tasks in a simple and friendly interface with categories, priorities, and due dates.
+![Application screenshot](screenshot.png)
 
-## Features
-- Add tasks with title, notes, priority, and date
-- Organize tasks by category
-- Sort tasks by priority
-- Delete individual tasks
-- Reset all tasks in a category
-- Simple multi-screen graphical interface
+## Run
 
-## Technologies
-- Python
-- Tkinter
-- Object-Oriented Programming (OOP)
+Use Python 3 with Tkinter and an available desktop display. There are no third-party Python dependencies. Some Linux Python distributions require the OS `python3-tk` package.
 
-## Categories
-- Studies
-- Work
-- Home
-- Personal
-- Other
+```bash
+git clone https://github.com/Oroskar/nexa-todo-list.git
+cd nexa-todo-list
+python3 nexa_todo_list.py
+```
 
-## How to Run
-1. Make sure Python is installed
-2. Run the file:
-   python nexa_todo_list.py
+## Behavior and structure
 
-## Project Notes
-This project was created as a desktop GUI task manager for organizing daily responsibilities in one place.
+- Add a title, notes, priority (1–5) and date.
+- Group tasks into Studies, Work, Home, Personal and Other.
+- Display higher priorities first, delete individual tasks or clear a category.
+- `Task` and `Category` model the data; Tkinter callbacks render and update the interface in [nexa_todo_list.py](nexa_todo_list.py).
+
+## Validation and limitations
+
+There is no committed automated GUI test suite. Check syntax with `python3 -m py_compile nexa_todo_list.py`; manually verify add, ordering, delete and category reset in a desktop session.
+
+Closing the app discards tasks. The interface displays at most ten task rows at a time. There is no database, synchronization, reminders service or authentication. This is a small desktop GUI project.
